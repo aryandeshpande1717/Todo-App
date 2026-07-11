@@ -12,6 +12,18 @@ addBtn.addEventListener("click",function(){
     const li = document.createElement("li");
     li.textContent = task;
 
+    //Create Delete button
+    const deleteBtn = document.createElement("button");
+    deleteBtn.textContent = "Delete";
+
+    //Delete task when clicked
+    deleteBtn.addEventListener("click", function(){
+        li.remove();
+    });
+    
+    li.appendChild(deleteBtn);
+
+
     todoList.appendChild(li);
 
     todoInput.value = "";
