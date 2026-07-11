@@ -10,7 +10,25 @@ addBtn.addEventListener("click",function(){
     }
 
     const li = document.createElement("li");
-    li.textContent = task;
+    
+
+    const span = document.createElement("span");
+    span.textContent= task;
+
+    //Create complete-task checkbox
+    const checkbox =document.createElement("input");
+    checkbox.type = "checkbox";
+
+    checkbox.addEventListener("change", function(){
+        if (checkbox.checked){
+             span.style.textDecoration = "line-through";
+        }
+        else {
+            span.style.textDecoration = "none";
+        }
+    });
+
+
 
     //Create Delete button
     const deleteBtn = document.createElement("button");
@@ -21,11 +39,13 @@ addBtn.addEventListener("click",function(){
         li.remove();
     });
     
+    li.appendChild(checkbox);
+    li.appendChild(span);
     li.appendChild(deleteBtn);
 
 
     todoList.appendChild(li);
-
+    
     todoInput.value = "";
 
 
